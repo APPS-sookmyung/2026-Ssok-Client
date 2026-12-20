@@ -1,9 +1,9 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { useClickOutside } from "@/hooks/useClickOutside";
+import { FormEvent, useCallback, useEffect, useState } from "react";
+import Modal from "@/components/common/Modal";
+import Input from "@/components/common/Input";
 
-import CancelIcon from "@/assets/icons/common/cancel.svg";
 import LinkIcon from "@/assets/icons/common/link.svg";
 import ProfileIcon from "@/assets/icons/common/profile.svg";
 import ArrowDownIcon from "@/assets/icons/arrow/arrow-down.svg";
@@ -33,7 +33,6 @@ export default function InviteModal({
   onRoleChange,
   onClose,
 }: InviteModalProps) {
-  const panelRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
   const [copied, setCopied] = useState(false);
   const [openRoleId, setOpenRoleId] = useState<InviteMember["id"] | null>(null);
@@ -43,16 +42,6 @@ export default function InviteModal({
     if (openRoleId !== null) setOpenRoleId(null);
     else onClose();
   }, [openRoleId, onClose]);
-  useClickOutside(panelRef, handleOutside);
-
-  // 모달이 열려있는 동안 배경 스크롤 방지
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, []);
 
   // 링크 복사 피드백 타이머
   useEffect(() => {
@@ -80,31 +69,12 @@ export default function InviteModal({
   };
 
   return (
-    <div className="fixed inset-0 z-100 flex items-start justify-center bg-black/30 pt-26">
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="invite-modal-title"
-        className="flex max-h-[calc(100vh-8rem)] w-130 flex-col rounded-3xl bg-gray-50 p-6 shadow-xl"
-      >
-        {/* 헤더 */}
-        <div className="flex items-center justify-between">
-          <h2
-            id="invite-modal-title"
-            className="text-heading-sm font-semibold text-gray-900"
-          >
-            팀원 초대
-          </h2>
-          <button
-            type="button"
-            aria-label="닫기"
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-200"
-          >
-            <CancelIcon className="h-6 w-6" aria-hidden="true" />
-          </button>
-        </div>
+    <Modal
+      title="팀원 초대"
+      onClose={onClose}
+      onDismiss={handleOutside}
+      position="top"
+    >
 
         {/* 링크 복사 */}
         <button
@@ -118,13 +88,13 @@ export default function InviteModal({
 
         {/* 이메일 초대 */}
         <form onSubmit={handleSubmit} className="mt-2 flex items-center gap-4">
-          <input
+          <Input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="초대 메일을 보내 팀원을 초대하세요"
             aria-label="초대할 팀원 이메일"
-            className="h-10.5 min-w-0 flex-1 rounded-lg bg-gray-100 px-6 text-body-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-primary-400"
+            wrapperClassName="min-w-0 flex-1"
           />
           <button
             type="submit"
@@ -201,7 +171,6 @@ export default function InviteModal({
             );
           })}
         </ul>
-      </div>
-    </div>
+    </Modal>
   );
 }
