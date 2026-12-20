@@ -3,6 +3,8 @@
 import { FormEvent, useRef, useState } from "react";
 import { SpaceItem } from "@/types/workspace";
 import { useSpaces } from "@/store/useSpaceStore";
+import Input from "@/components/common/Input";
+import Tag from "@/components/common/Tag";
 
 import CancelIcon from "@/assets/icons/common/cancel.svg";
 import SearchIcon from "@/assets/icons/common/search.svg";
@@ -95,14 +97,15 @@ export default function LinkUploadDropdown({
       </div>
 
       {/* 링크 입력 */}
-      <input
+      <Input
         ref={urlInputRef}
+        size="sm"
         type="url"
         value={url}
         onChange={(e) => setUrl(e.target.value)}
         placeholder="링크 복사하기..."
         aria-label="저장할 링크"
-        className="mt-4 h-8 w-full rounded-lg bg-gray-100 px-4 text-body-sm font-semibold text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-primary-400"
+        wrapperClassName="mt-4"
       />
 
       {/* 저장할 스페이스 */}
@@ -129,32 +132,29 @@ export default function LinkUploadDropdown({
       >
         라이브러리
       </label>
-      <div className="mt-2 flex h-8 items-center rounded-lg bg-gray-100 pl-4 pr-2 focus-within:ring-1 focus-within:ring-primary-400">
-        <input
-          id="link-upload-library"
-          type="text"
-          value={libraryQuery}
-          onChange={(e) => setLibraryQuery(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
-          placeholder="라이브러리를 검색해보세요"
-          className="min-w-0 flex-1 bg-transparent text-body-sm font-semibold text-gray-900 placeholder:text-gray-500 focus:outline-none"
-        />
-        <SearchIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-      </div>
+      <Input
+        id="link-upload-library"
+        size="sm"
+        type="text"
+        value={libraryQuery}
+        onChange={(e) => setLibraryQuery(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
+        placeholder="라이브러리를 검색해보세요"
+        rightIcon={<SearchIcon className="h-5 w-5" />}
+        wrapperClassName="mt-2"
+      />
 
       <ul className="mt-2 flex flex-wrap gap-1.5">
         {filteredLibraries.map((name) => {
           const isSelected = selectedLibrary === name;
           return (
             <li key={name}>
-              <button
-                type="button"
-                aria-pressed={isSelected}
+              <Tag
+                selected={isSelected}
                 onClick={() => setSelectedLibrary(isSelected ? null : name)}
-                className={`h-6.5 rounded-full border bg-white px-2 text-body-sm font-bold ${isSelected ? "border-primary-400 text-primary-400" : "border-gray-300 text-gray-900"}`}
               >
                 {name}
-              </button>
+              </Tag>
             </li>
           );
         })}
