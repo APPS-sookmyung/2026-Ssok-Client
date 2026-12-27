@@ -1,4 +1,4 @@
-"user client";
+"use client";
 
 import AddIcon from "@/assets/icons/common/add.svg";
 
