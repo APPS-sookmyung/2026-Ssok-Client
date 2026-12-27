@@ -1,11 +1,19 @@
 import RecentSites from "@/components/library/RecentSites";
 import Folder from "@/components/library/Folder";
 import NewFolder from "@/components/library/NewFolder";
+import { getMockLibraries } from "@/constants/mockLibraries";
 
 // 스페이스 메인 (최근 저장 사이트 · 라이브러리 폴더 목록)
 // 개인(PERSONAL) · 팀(TEAM) 스페이스 공용
-// TODO: params.spaceId 로 스페이스 · 라이브러리 데이터 조회 (API 연동)
-export default function SpacePage() {
+export default async function SpacePage({
+  params,
+}: {
+  params: Promise<{ spaceId: string }>;
+}) {
+  const { spaceId } = await params;
+  // TODO: API 연동 후 GET /api/spaces/{spaceId}/libraries 로 교체
+  const libraries = getMockLibraries(Number(spaceId));
+
   return (
     <main className="flex-1 overflow-y-auto bg-gray-100 p-6">
       <div>
@@ -22,7 +30,9 @@ export default function SpacePage() {
             라이브러리
           </div>
           <div className="grid grid-cols-7 items-center justify-center gap-6">
-            <Folder />
+            {libraries.map((library) => (
+              <Folder key={library.libraryId} library={library} />
+            ))}
             <NewFolder />
           </div>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useParams, useRouter } from "next/navigation";
 import { SpaceItem, WorkspaceType } from "@/types/workspace";
 import { addSpace, useSpaces } from "@/store/useSpaceStore";
 import IconCircle from "@/components/common/IconCircle";
@@ -99,14 +100,21 @@ function WorkspaceSection({
 
 export default function Sidebar() {
   const spaces = useSpaces();
-  const [selectedSpaceId, setSelectedSpaceId] = useState<number | null>(1);
+  const router = useRouter();
+  const params = useParams<{ spaceId?: string }>();
+  // 현재 주소의 spaceId로 선택 상태 표시
+  const selectedSpaceId = params.spaceId ? Number(params.spaceId) : null;
+
+  const handleSelectSpace = (spaceId: number) => {
+    router.push(`/space/${spaceId}`);
+  };
 
   const personalSpaces = spaces.filter((s) => s.type === "PERSONAL");
   const teamSpaces = spaces.filter((s) => s.type === "TEAM");
 
   const handleAddSpace = (name: string, type: WorkspaceType) => {
     const newSpace = addSpace(name, type);
-    setSelectedSpaceId(newSpace.spaceId);
+    handleSelectSpace(newSpace.spaceId);
   };
 
   return (
@@ -116,7 +124,7 @@ export default function Sidebar() {
         type="PERSONAL"
         items={personalSpaces}
         selectedId={selectedSpaceId}
-        onSelect={setSelectedSpaceId}
+        onSelect={handleSelectSpace}
         onAdd={handleAddSpace}
       />
       <WorkspaceSection
@@ -124,7 +132,7 @@ export default function Sidebar() {
         type="TEAM"
         items={teamSpaces}
         selectedId={selectedSpaceId}
-        onSelect={setSelectedSpaceId}
+        onSelect={handleSelectSpace}
         onAdd={handleAddSpace}
       />
     </aside>
