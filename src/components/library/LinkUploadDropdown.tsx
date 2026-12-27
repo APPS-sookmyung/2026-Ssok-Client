@@ -5,10 +5,10 @@ import { SpaceItem } from "@/types/workspace";
 import { useSpaces } from "@/store/useSpaceStore";
 import Input from "@/components/common/Input";
 import Tag from "@/components/common/Tag";
+import SpaceSelect from "@/components/library/SpaceSelect";
 
 import CancelIcon from "@/assets/icons/common/cancel.svg";
 import SearchIcon from "@/assets/icons/common/search.svg";
-import ArrowDownIcon from "@/assets/icons/arrow/arrow-down.svg";
 
 export interface LinkUploadPayload {
   url: string;
@@ -40,12 +40,9 @@ export default function LinkUploadDropdown({
   const urlInputRef = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState("");
   const spaces = useSpaces();
-  const personalSpaces = spaces.filter((s) => s.type === "PERSONAL");
-  const teamSpaces = spaces.filter((s) => s.type === "TEAM");
   const [spaceId, setSpaceId] = useState<SpaceItem["spaceId"] | null>(
-    personalSpaces[0]?.spaceId ?? spaces[0]?.spaceId ?? null,
+    (spaces.find((s) => s.type === "PERSONAL") ?? spaces[0])?.spaceId ?? null,
   );
-  const selectedSpace = spaces.find((s) => s.spaceId === spaceId);
   const [libraryQuery, setLibraryQuery] = useState("");
   const [selectedLibrary, setSelectedLibrary] = useState<string | null>(null);
 
@@ -115,15 +112,12 @@ export default function LinkUploadDropdown({
       >
         저장할 스페이스
       </span>
-      {/* TODO: 스페이스 API 연동 후 스페이스 목록 드롭다운 구현 */}
-      <button
-        type="button"
-        aria-labelledby="link-upload-space-label"
-        className="mt-2 flex h-9.5 w-full items-center justify-between rounded-lg bg-gray-200 pl-3 pr-3 text-left text-body-sm font-semibold text-gray-900 focus:outline-none focus:ring-1 focus:ring-primary-400"
-      >
-        <span className="truncate">{selectedSpace?.name}</span>
-        <ArrowDownIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-      </button>
+      <SpaceSelect
+        spaces={spaces}
+        value={spaceId}
+        onChange={setSpaceId}
+        labelId="link-upload-space-label"
+      />
 
       {/* 라이브러리 */}
       <label
