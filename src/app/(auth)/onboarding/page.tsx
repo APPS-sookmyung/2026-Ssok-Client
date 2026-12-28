@@ -1,21 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Header from "@/components/layout/Header";
 import OnboardingSurvey from "@/components/onboarding/OnboardingSurvey";
 import OnboardingComplete from "@/components/onboarding/OnboardingComplete";
+import { EXTENSION_URL } from "@/constants/extension";
 
 export default function OnboardingPage() {
+  const router = useRouter();
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (optionId: string) => {
+  const handleSubmit = (purposes: string[]) => {
     // TODO: 온보딩 답변 제출 API 연동
-    console.log("onboarding answer:", optionId);
+    console.log("onboarding purposes:", purposes);
     setIsSubmitted(true);
   };
 
   const handleInstall = () => {
-    // TODO: 로그인 후 확장 프로그램 설치 페이지로 이동
+    // 설치 페이지는 새 탭으로 열고, 현재 탭은 메인으로 이동
+    window.open(EXTENSION_URL, "_blank", "noopener,noreferrer");
+    router.push("/");
   };
 
   return (
