@@ -9,7 +9,8 @@ export default function LoginPage() {
 
   const handleLogin = () => {
     // TODO: 로그인 API 연동 (토큰 저장 · 실패 메시지 표시)
-    router.push("/");
+    // TODO: 로그인 응답의 onboardingCompleted가 true면 메인("/")으로 분기
+    router.push("/onboarding");
   };
 
   return (
