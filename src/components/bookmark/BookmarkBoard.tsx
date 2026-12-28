@@ -6,6 +6,7 @@ import { useBookmarks } from "@/hooks/useBookmarks";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { closeChat } from "@/store/useUiStore";
 import { MOCK_LIBRARY_NAME } from "@/constants/mockBookmarks";
+import EmptyState from "@/components/common/EmptyState";
 import IconCircle from "@/components/common/IconCircle";
 import BookmarkCard from "@/components/bookmark/BookmarkCard";
 import BookmarkDetail from "@/components/bookmark/BookmarkDetail";
@@ -90,10 +91,14 @@ function SortDropdown({
 // 부모(본문 영역)에 relative가 있어야 상세 패널이 헤더 아래에 위치함
 export default function BookmarkBoard({
   libraryName = MOCK_LIBRARY_NAME,
+  initialBookmarks,
 }: {
   libraryName?: string;
+  initialBookmarks?: Bookmark[];
 }) {
-  const { bookmarks, addComment, editComment, deleteComment } = useBookmarks();
+  const { bookmarks, addComment, editComment, deleteComment } =
+    useBookmarks(initialBookmarks);
+  const isEmpty = bookmarks.length === 0;
   const [sort, setSort] = useState<BookmarkSort>("recent");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -143,7 +148,7 @@ export default function BookmarkBoard({
             </h1>
           </nav>
 
-          {isSearchOpen ? (
+          {isEmpty ? null : isSearchOpen ? (
             <div className="flex h-9 w-64 items-center rounded-full border border-primary-400 bg-white pl-4 pr-1">
               <input
                 type="text"
@@ -175,17 +180,25 @@ export default function BookmarkBoard({
 
         {/* 2. 툴바 + 정렬 */}
         {/* TODO: 북마크 선택 후 이동/공유/삭제 기능 연동 */}
-        <div className="mt-3 flex items-center justify-between">
-          <div className="flex items-center gap-1 text-gray-500">
-            <IconCircle icon={FolderMoveIcon} altText="이동" size="md" />
-            <IconCircle icon={ShareIcon} altText="공유" size="md" />
-            <IconCircle icon={TrashIcon} altText="삭제" size="md" />
+        {!isEmpty && (
+          <div className="mt-3 flex items-center justify-between">
+            <div className="flex items-center gap-1 text-gray-500">
+              <IconCircle icon={FolderMoveIcon} altText="이동" size="md" />
+              <IconCircle icon={ShareIcon} altText="공유" size="md" />
+              <IconCircle icon={TrashIcon} altText="삭제" size="md" />
+            </div>
+            <SortDropdown value={sort} onChange={setSort} />
           </div>
-          <SortDropdown value={sort} onChange={setSort} />
-        </div>
+        )}
 
         {/* 3. 북마크 카드 그리드 */}
-        {visibleBookmarks.length > 0 ? (
+        {isEmpty ? (
+          <EmptyState
+            className="mt-20"
+            title="아직 저장된 북마크가 없어요"
+            description="오른쪽 아래 링크 버튼을 눌러 첫 링크를 저장해보세요."
+          />
+        ) : visibleBookmarks.length > 0 ? (
           <ul className="mt-5 grid grid-cols-2 gap-4 pb-24 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {visibleBookmarks.map((bookmark) => {
               const id = bookmark.bookmarkId;
@@ -211,7 +224,7 @@ export default function BookmarkBoard({
           </ul>
         ) : (
           <p className="mt-20 text-center text-body-md text-gray-500">
-            {keyword ? "검색 결과가 없어요." : "저장된 북마크가 없어요."}
+            검색 결과가 없어요.
           </p>
         )}
       </main>
