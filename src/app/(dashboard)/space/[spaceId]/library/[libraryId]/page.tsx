@@ -11,5 +11,11 @@ export default async function LibraryPage({
   // TODO: API 연동 후 GET /api/spaces/{spaceId}/libraries/{libraryId} 로 교체
   const library = getMockLibrary(Number(spaceId), Number(libraryId));
 
-  return <BookmarkBoard libraryName={library?.name} />;
+  return (
+    <BookmarkBoard
+      libraryName={library?.name}
+      // TODO: API 연동 후 GET 북마크 목록 결과로 교체
+      initialBookmarks={library?.bookmarkCount === 0 ? [] : undefined}
+    />
+  );
 }

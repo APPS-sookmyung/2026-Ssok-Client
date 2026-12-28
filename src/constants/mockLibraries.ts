@@ -8,6 +8,8 @@ export const MOCK_LIBRARIES: Library[] = [
   { libraryId: 4, spaceId: 1, name: "바이브 코딩", bookmarkCount: 10, createdAt: "2026-11-04T12:00:00" },
   { libraryId: 5, spaceId: 2, name: "BX 스터디", bookmarkCount: 30, createdAt: "2026-11-05T12:00:00" },
   { libraryId: 6, spaceId: 2, name: "공모전", bookmarkCount: 52, createdAt: "2026-11-06T12:00:00" },
+  // 북마크 0개 빈 상태 확인용
+  { libraryId: 7, spaceId: 2, name: "새 라이브러리", bookmarkCount: 0, createdAt: "2026-11-07T12:00:00" },
 ];
 
 export const getMockLibraries = (spaceId: number) =>
