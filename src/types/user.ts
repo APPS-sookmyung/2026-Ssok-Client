@@ -5,6 +5,12 @@ export interface RegisterRequest {
   name: string;
 }
 
+// A01 회원가입 응답 (POST /api/auth/register)
+export interface RegisterResponse {
+  userId: number;
+  email: string;
+}
+
 // A02 로그인 요청 (POST /api/auth/login)
 export interface LoginRequest {
   email: string;
