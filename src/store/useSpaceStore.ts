@@ -16,7 +16,7 @@ const getSnapshot = () => spaces;
 export function addSpace(name: string, type: WorkspaceType): SpaceItem {
   const newSpace: SpaceItem = {
     spaceId: Date.now(),
-    name,
+    spaceName: name,
     type,
     bookmarkCount: 0,
   };

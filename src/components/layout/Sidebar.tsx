@@ -70,7 +70,7 @@ function WorkspaceSection({
             <li key={item.spaceId}>
               <SpaceButton
                 variant={spaceVariant}
-                spaceName={item.name}
+                spaceName={item.spaceName}
                 isSelected={!isCreating && selectedId === item.spaceId}
                 onClick={() => {
                   setIsCreating(false);

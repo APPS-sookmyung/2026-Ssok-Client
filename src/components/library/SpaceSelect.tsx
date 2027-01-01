@@ -73,7 +73,7 @@ export default function SpaceSelect({
         className="flex h-9.5 w-full items-center justify-between gap-2 rounded-lg bg-gray-200 px-3 text-left text-body-sm font-semibold text-gray-900 focus:outline-none focus:ring-1 focus:ring-primary-400"
       >
         <span id={`${id}-value`} className="truncate">
-          {selectedSpace?.name ?? "스페이스를 선택해주세요"}
+          {selectedSpace?.spaceName ?? "스페이스를 선택해주세요"}
         </span>
         <ArrowDownIcon
           className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}
@@ -116,7 +116,7 @@ export default function SpaceSelect({
                       className={`flex w-full items-center gap-2 rounded-lg p-2 text-left text-body-sm font-semibold hover:bg-gray-100 active:bg-gray-200 ${isSelected ? "text-primary-400" : "text-gray-900"}`}
                     >
                       <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="truncate">{space.name}</span>
+                      <span className="truncate">{space.spaceName}</span>
                     </button>
                   );
                 })}

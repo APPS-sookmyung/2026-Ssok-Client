@@ -1,24 +1,32 @@
 export type WorkspaceType = "PERSONAL" | "TEAM";
 
-// 개별 스페이스 데이터 구조
+// S01 스페이스 생성 요청 (POST /api/spaces)
+export interface SpaceCreateRequest {
+  spaceName: string;
+  description?: string | null;
+  type: WorkspaceType;
+}
+
+// S01 스페이스 생성 응답 (POST /api/spaces)
+export interface SpaceCreateResponse {
+  spaceId: number;
+  spaceName: string;
+  description: string | null;
+  type: WorkspaceType;
+}
+
+// S02 스페이스 목록의 항목 (GET /api/spaces)
 export interface SpaceItem {
   spaceId: number;
-  name: string;
+  spaceName: string;
   type: WorkspaceType;
   bookmarkCount: number;
 }
 
-// 스페이스 목록 성공 응답
-export interface SpaceListResponse {
-  status: number;
-  success: true;
-  message: string;
-  data: SpaceItem[];
-}
-
-// 실패 응답
-export interface ErrorResponse {
-  status: number;
-  success: false;
-  message: string;
+// S03 스페이스 상세 응답 (GET /api/spaces/{spaceId})
+export interface SpaceDetailResponse extends SpaceItem {
+  description: string | null;
+  ownerId: number;
+  memberCount: number;
+  createdAt: string;
 }
